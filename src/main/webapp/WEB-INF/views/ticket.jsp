@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:set var="pageTitle" value="Booking ticket"/>
+<%@ include file="header.jspf" %>
+
+<a class="back" href="${pageContext.request.contextPath}/user/bookings">← My bookings</a>
+<section class="ticket card"><div class="ticket-header"><span>CINESEAT TICKET</span><span>#${booking.id}</span></div><div class="ticket-body"><span class="status ${booking.status eq 'CONFIRMED' ? 'positive':'negative'}"><c:out value="${booking.status}"/></span><h1><c:out value="${booking.title}"/></h1><div class="ticket-details"><div><small>THEATER</small><strong><c:out value="${booking.theater}"/></strong><p><c:out value="${booking.location}"/></p></div><div><small>SCREEN</small><strong><c:out value="${booking.screen}"/></strong></div><div><small>SHOWTIME</small><strong><c:out value="${booking.start_time}"/></strong></div><div><small>SEATS</small><strong><c:out value="${booking.seat_labels}"/></strong></div><div><small>CUSTOMER</small><strong><c:out value="${booking.customer}"/></strong></div><div><small>TOTAL</small><strong>₹<fmt:formatNumber value="${booking.total}" minFractionDigits="2" maxFractionDigits="2"/></strong></div></div></div><div class="ticket-footer"><p><c:choose><c:when test="${booking.status eq 'CONFIRMED'}">Simulated payment successful. Enjoy the film!</c:when><c:otherwise>This ticket has been cancelled and is no longer valid.</c:otherwise></c:choose></p><button type="button" class="btn secondary small" id="printTicket">Print ticket</button></div></section>
+<%@ include file="footer.jspf" %>

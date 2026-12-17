@@ -1,0 +1,40 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${pageTitle}"/> | CineSeat</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="nav-container">
+        <a class="brand" href="${pageContext.request.contextPath}/login"><span class="brand-mark">▰</span> Cine<span>Seat</span></a>
+        <c:choose>
+            <c:when test="${sessionScope.currentUser.role eq 'USER'}">
+                <nav class="user-nav"><a href="${pageContext.request.contextPath}/user/movies">Movies</a><a href="${pageContext.request.contextPath}/user/bookings">My bookings</a></nav>
+            </c:when>
+            <c:when test="${sessionScope.currentUser.role eq 'ADMIN'}"><span class="admin-label">ADMIN CONSOLE</span></c:when>
+        </c:choose>
+        <c:if test="${not empty sessionScope.currentUser}">
+            <div class="nav-account"><span class="account-name"><c:out value="${sessionScope.currentUser.name}"/></span>
+                <form action="${pageContext.request.contextPath}/logout" method="post"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><button class="btn secondary small" type="submit">Logout</button></form>
+            </div>
+        </c:if>
+    </div>
+</header>
+<c:if test="${sessionScope.currentUser.role eq 'ADMIN'}">
+<nav class="admin-nav">
+    <a href="${pageContext.request.contextPath}/admin">Dashboard</a>
+    <a href="${pageContext.request.contextPath}/admin/movies">Movies</a>
+    <a href="${pageContext.request.contextPath}/admin/theaters">Theaters</a>
+    <a href="${pageContext.request.contextPath}/admin/screens">Screens</a>
+    <a href="${pageContext.request.contextPath}/admin/shows">Shows</a>
+    <a href="${pageContext.request.contextPath}/admin/users">Users</a>
+    <a href="${pageContext.request.contextPath}/admin/bookings">Bookings</a>
+    <a href="${pageContext.request.contextPath}/admin/reviews">Reviews</a>
+</nav>
+</c:if>
+<main class="container">
+<c:if test="${not empty flash}"><div class="alert ${flashKind eq 'error' ? 'error' : 'success'}" role="status"><c:out value="${flash}"/></div></c:if>

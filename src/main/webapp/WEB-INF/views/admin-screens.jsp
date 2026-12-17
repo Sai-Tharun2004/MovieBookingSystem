@@ -1,0 +1,9 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:set var="pageTitle" value="Manage screens"/>
+<%@ include file="header.jspf" %>
+
+<div class="page-heading"><h1>Manage screens</h1><p class="muted">Each screen has its own seat layout. Layouts are fixed to protect existing tickets.</p></div>
+<div class="admin-layout"><div class="card form-card"><h2>Add screen</h2><form method="post" action="${pageContext.request.contextPath}/admin/screen-add" class="form-stack"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><label>Theater<select name="theater" required><option value="">Choose theater</option><c:forEach items="${theaters}" var="t"><c:if test="${t.active}"><option value="${t.id}"><c:out value="${t.name}"/></option></c:if></c:forEach></select></label><label>Screen name<input name="name" required maxlength="60" placeholder="Screen 1"></label><label>Number of rows (1–12)<input type="number" name="rows" required min="1" max="12" value="8"></label><label>Seats per row (1–20)<input type="number" name="seats" required min="1" max="20" value="10"></label><button class="btn primary full">Add screen</button></form></div>
+<div class="card table-card"><h2>Configured screens</h2><c:if test="${empty screens}"><p class="muted">No screens yet.</p></c:if><div class="table-scroll"><table><thead><tr><th>Theater</th><th>Screen</th><th>Layout</th><th>Capacity</th></tr></thead><tbody><c:forEach items="${screens}" var="s"><tr><td><c:out value="${s.theater}"/></td><td><strong><c:out value="${s.name}"/></strong></td><td>${s.row_count} × ${s.seats_per_row}</td><td>${s.row_count*s.seats_per_row}</td></tr></c:forEach></tbody></table></div><a class="btn primary small" href="${pageContext.request.contextPath}/admin/shows">Schedule shows →</a></div></div>
+<%@ include file="footer.jspf" %>

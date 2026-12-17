@@ -1,0 +1,4 @@
+</main>
+<footer class="footer">CineSeat · Movie Booking System</footer>
+<script src="${pageContext.request.contextPath}/js/app.js"></script>
+</body></html>
