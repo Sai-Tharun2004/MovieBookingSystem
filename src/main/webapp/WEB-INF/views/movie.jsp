@@ -9,6 +9,6 @@
 <c:if test="${empty theaters}"><div class="empty">No upcoming shows for this movie yet.</div></c:if>
 <div class="list-grid"><c:forEach items="${theaters}" var="t"><div class="card list-item"><div><h3><c:out value="${t.name}"/></h3><p class="muted"><c:out value="${t.location}"/></p></div><a class="btn primary" href="${pageContext.request.contextPath}/user/shows?movie=${movie.id}&amp;theater=${t.id}">Showtimes →</a></div></c:forEach></div>
 <section class="section-heading"><h2>Audience reviews</h2></section>
-<c:if test="${empty reviews}"><div class="empty">No approved reviews yet.</div></c:if>
+<c:if test="${empty reviews}"><div class="empty">No reviews yet.</div></c:if>
 <div class="list-grid"><c:forEach items="${reviews}" var="r"><article class="card"><span class="rating">★ ${r.rating}/5</span><h3><c:out value="${r.name}"/></h3><p><c:out value="${r.comment}"/></p></article></c:forEach></div>
 <%@ include file="footer.jspf" %>

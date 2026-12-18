@@ -60,7 +60,7 @@ public class UserServlet extends BaseServlet {
                 case "/review":
                     int bid=Input.id(req.getParameter("id"));fallback="/user/review?id="+bid;
                     booking.review(uid,bid,req.getParameter("rating"),req.getParameter("comment"));
-                    flash(req,"Your review was submitted for admin approval.","success");redirect(req,resp,"/user/bookings");break;
+                    flash(req,"Your review has been submitted successfully.","success");redirect(req,resp,"/user/bookings");break;
                 default:resp.sendError(404);
             }
         }catch(BookingException e){flash(req,e.getMessage(),"error");redirect(req,resp,fallback);}

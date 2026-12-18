@@ -9,5 +9,5 @@
 <div class="actions"><a class="btn secondary small" href="${pageContext.request.contextPath}/user/ticket?id=${b.id}">View ticket</a>
 <c:if test="${b.cancellable}"><form method="post" action="${pageContext.request.contextPath}/user/cancel" data-confirm="Cancel this booking and release its seats?"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><input type="hidden" name="id" value="${b.id}"><button class="btn danger small">Cancel booking</button></form></c:if>
 <c:if test="${b.reviewable}"><a class="btn primary small" href="${pageContext.request.contextPath}/user/review?id=${b.id}">Write review</a></c:if>
-<c:if test="${not empty b.review_id}"><span class="status"><c:out value="${b.review_status}"/> review · ${b.rating}/5</span></c:if></div></article></c:forEach></div>
+<c:if test="${not empty b.review_id}"><span class="status"> Review Submitted · ${b.rating}/5</span></c:if></div></article></c:forEach></div>
 <%@ include file="footer.jspf" %>
