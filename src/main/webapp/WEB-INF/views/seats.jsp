@@ -15,6 +15,6 @@
 <aside class="card order-summary"><h2>Booking summary</h2><div class="summary-line"><span>Price per seat</span><strong>₹<fmt:formatNumber value="${show.price}" minFractionDigits="2" maxFractionDigits="2"/></strong></div>
 <div class="summary-line"><span>Seats selected</span><strong id="seatCount">0</strong></div><p id="selectedSeats" class="muted">Select up to 10 seats.</p>
 <div class="summary-line total"><span>Total</span><strong id="totalPrice">₹0.00</strong></div>
-<label class="checkbox-row"><input type="checkbox" name="payment" value="yes" required> Confirm simulated payment (no real money charged)</label>
+<label class="checkbox-row"><input type="checkbox" name="payment" value="yes" required> Confirm payment</label>
 <button class="btn primary full" id="confirmBooking">Confirm booking</button><p class="muted small-text">Seats are reserved only after the booking is confirmed.</p></aside></div></form>
 <%@ include file="footer.jspf" %>
